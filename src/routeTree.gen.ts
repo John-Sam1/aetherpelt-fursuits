@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessoriesRouteImport } from './routes/accessories'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ArtworkRouteImport } from './routes/artwork'
+import { Route as CareGuideRouteImport } from './routes/care-guide'
+import { Route as CommissionsRouteImport } from './routes/commissions'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FursuitsRouteImport } from './routes/fursuits'
+import { Route as OrderRouteImport } from './routes/order'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as QualityGuideRouteImport } from './routes/quality-guide'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UniverseRouteImport } from './routes/universe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessoriesRoute = AccessoriesRouteImport.update({
+  id: '/accessories',
+  path: '/accessories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtworkRoute = ArtworkRouteImport.update({
+  id: '/artwork',
+  path: '/artwork',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareGuideRoute = CareGuideRouteImport.update({
+  id: '/care-guide',
+  path: '/care-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommissionsRoute = CommissionsRouteImport.update({
+  id: '/commissions',
+  path: '/commissions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FursuitsRoute = FursuitsRouteImport.update({
+  id: '/fursuits',
+  path: '/fursuits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrderRoute = OrderRouteImport.update({
+  id: '/order',
+  path: '/order',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QualityGuideRoute = QualityGuideRouteImport.update({
+  id: '/quality-guide',
+  path: '/quality-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UniverseRoute = UniverseRouteImport.update({
+  id: '/universe',
+  path: '/universe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessories': typeof AccessoriesRoute
+  '/admin': typeof AdminRoute
+  '/artwork': typeof ArtworkRoute
+  '/care-guide': typeof CareGuideRoute
+  '/commissions': typeof CommissionsRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/fursuits': typeof FursuitsRoute
+  '/order': typeof OrderRoute
+  '/privacy': typeof PrivacyRoute
+  '/quality-guide': typeof QualityGuideRoute
+  '/terms': typeof TermsRoute
+  '/universe': typeof UniverseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessories': typeof AccessoriesRoute
+  '/admin': typeof AdminRoute
+  '/artwork': typeof ArtworkRoute
+  '/care-guide': typeof CareGuideRoute
+  '/commissions': typeof CommissionsRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/fursuits': typeof FursuitsRoute
+  '/order': typeof OrderRoute
+  '/privacy': typeof PrivacyRoute
+  '/quality-guide': typeof QualityGuideRoute
+  '/terms': typeof TermsRoute
+  '/universe': typeof UniverseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessories': typeof AccessoriesRoute
+  '/admin': typeof AdminRoute
+  '/artwork': typeof ArtworkRoute
+  '/care-guide': typeof CareGuideRoute
+  '/commissions': typeof CommissionsRoute
+  '/contact': typeof ContactRoute
+  '/faq': typeof FaqRoute
+  '/fursuits': typeof FursuitsRoute
+  '/order': typeof OrderRoute
+  '/privacy': typeof PrivacyRoute
+  '/quality-guide': typeof QualityGuideRoute
+  '/terms': typeof TermsRoute
+  '/universe': typeof UniverseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/accessories'
+    | '/admin'
+    | '/artwork'
+    | '/care-guide'
+    | '/commissions'
+    | '/contact'
+    | '/faq'
+    | '/fursuits'
+    | '/order'
+    | '/privacy'
+    | '/quality-guide'
+    | '/terms'
+    | '/universe'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/accessories'
+    | '/admin'
+    | '/artwork'
+    | '/care-guide'
+    | '/commissions'
+    | '/contact'
+    | '/faq'
+    | '/fursuits'
+    | '/order'
+    | '/privacy'
+    | '/quality-guide'
+    | '/terms'
+    | '/universe'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/accessories'
+    | '/admin'
+    | '/artwork'
+    | '/care-guide'
+    | '/commissions'
+    | '/contact'
+    | '/faq'
+    | '/fursuits'
+    | '/order'
+    | '/privacy'
+    | '/quality-guide'
+    | '/terms'
+    | '/universe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AccessoriesRoute: typeof AccessoriesRoute
+  AdminRoute: typeof AdminRoute
+  ArtworkRoute: typeof ArtworkRoute
+  CareGuideRoute: typeof CareGuideRoute
+  CommissionsRoute: typeof CommissionsRoute
+  ContactRoute: typeof ContactRoute
+  FaqRoute: typeof FaqRoute
+  FursuitsRoute: typeof FursuitsRoute
+  OrderRoute: typeof OrderRoute
+  PrivacyRoute: typeof PrivacyRoute
+  QualityGuideRoute: typeof QualityGuideRoute
+  TermsRoute: typeof TermsRoute
+  UniverseRoute: typeof UniverseRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessories': {
+      id: '/accessories'
+      path: '/accessories'
+      fullPath: '/accessories'
+      preLoaderRoute: typeof AccessoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artwork': {
+      id: '/artwork'
+      path: '/artwork'
+      fullPath: '/artwork'
+      preLoaderRoute: typeof ArtworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/care-guide': {
+      id: '/care-guide'
+      path: '/care-guide'
+      fullPath: '/care-guide'
+      preLoaderRoute: typeof CareGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/commissions': {
+      id: '/commissions'
+      path: '/commissions'
+      fullPath: '/commissions'
+      preLoaderRoute: typeof CommissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fursuits': {
+      id: '/fursuits'
+      path: '/fursuits'
+      fullPath: '/fursuits'
+      preLoaderRoute: typeof FursuitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/order': {
+      id: '/order'
+      path: '/order'
+      fullPath: '/order'
+      preLoaderRoute: typeof OrderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quality-guide': {
+      id: '/quality-guide'
+      path: '/quality-guide'
+      fullPath: '/quality-guide'
+      preLoaderRoute: typeof QualityGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/universe': {
+      id: '/universe'
+      path: '/universe'
+      fullPath: '/universe'
+      preLoaderRoute: typeof UniverseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AccessoriesRoute: AccessoriesRoute,
+  AdminRoute: AdminRoute,
+  ArtworkRoute: ArtworkRoute,
+  CareGuideRoute: CareGuideRoute,
+  CommissionsRoute: CommissionsRoute,
+  ContactRoute: ContactRoute,
+  FaqRoute: FaqRoute,
+  FursuitsRoute: FursuitsRoute,
+  OrderRoute: OrderRoute,
+  PrivacyRoute: PrivacyRoute,
+  QualityGuideRoute: QualityGuideRoute,
+  TermsRoute: TermsRoute,
+  UniverseRoute: UniverseRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
