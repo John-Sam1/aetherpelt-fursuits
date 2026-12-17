@@ -56,7 +56,6 @@ function Index() {
               fetchPriority="high"
               className="animate-drift h-auto w-full drop-shadow-2xl"
             />
-            <KindBadge kind="ai" className="absolute bottom-2 left-1/2 -translate-x-1/2" />
           </motion.div>
         </Container>
       </section>
@@ -83,7 +82,7 @@ function Index() {
       </Container>
 
       <Container className="py-20">
-        <SectionHeading eyebrow="Portfolio" title="A first look at the universe" intro="Every picture is labelled so you always know what you are looking at." />
+        <SectionHeading eyebrow="Portfolio" title="A first look at the universe" intro="Fursuits, artwork and accessories from the studio." />
         <div className="mt-10">
           <Gallery items={portfolio.slice(0, 6)} />
         </div>

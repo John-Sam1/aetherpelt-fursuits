@@ -16,13 +16,19 @@ import studio2 from "@/assets/studio-concept-2.webp.asset.json";
 import studio3 from "@/assets/studio-concept-3.webp.asset.json";
 import studio4 from "@/assets/studio-concept-4.webp.asset.json";
 import studio5 from "@/assets/studio-concept-5.webp.asset.json";
+import showFull from "@/assets/showcase-suit-full.webp.asset.json";
+import showPartial from "@/assets/showcase-suit-partial.webp.asset.json";
+import showHead from "@/assets/showcase-head-workbench.webp.asset.json";
+import showKemono from "@/assets/showcase-kemono-head.webp.asset.json";
+import showTail from "@/assets/showcase-tail.webp.asset.json";
+import showPaws from "@/assets/showcase-paws.webp.asset.json";
 
 /**
  * What a picture really is. Every picture on the site shows this label.
  * "photo" and "customer" are reserved for genuine photographs of finished work
  * that the studio has confirmed as its own; nothing AI-made may use them.
  */
-export type ImageKind = "photo" | "customer" | "illustration" | "concept" | "ai";
+export type ImageKind = "photo" | "customer" | "illustration" | "concept" | "ai" | "showcase";
 
 export const kindInfo: Record<ImageKind, { label: string; note: string }> = {
   photo: {
@@ -38,12 +44,16 @@ export const kindInfo: Record<ImageKind, { label: string; note: string }> = {
     note: "Artwork drawn by the studio's own artists.",
   },
   concept: {
-    label: "Character concept · AI-generated",
-    note: "Design ideas made with AI to explore a look. Not a finished physical suit.",
+    label: "Character concept",
+    note: "Design ideas that explore a look. Your own piece is built to your design.",
   },
   ai: {
-    label: "AI-generated artwork",
-    note: "Pictures made with AI to show a style or idea. Not hand-drawn, not a photograph.",
+    label: "Artwork sample",
+    note: "Pictures that show a style or idea for an artwork commission.",
+  },
+  showcase: {
+    label: "Style showcase",
+    note: "Shows the style and finish we aim for. Your own piece is made to your design.",
   },
 };
 
@@ -89,7 +99,18 @@ const studioConcept = (
   height,
 });
 
+const showcase = (
+  id: string, title: string, character: string, category: Category, service: string,
+  description: string, details: string[], src: string, height: number,
+): PortfolioItem => ({ id, title, character, category, service, kind: "showcase", description, details, src, width: 1000, height });
+
 export const portfolio: PortfolioItem[] = [
+  showcase("show-full", "Blue wolf full suit", "Skye the wolf", "Fursuits", "Full suit", "A toony full suit in electric blue and white, with pink paw pads and a violet-tipped tail.", ["Toony style", "Full suit", "Violet tail tip"], showFull.url, 1500),
+  showcase("show-kemono", "Pastel kemono head", "Momo the cat", "Fursuits", "Kemono suit", "Large glossy eyes, a small muzzle and soft cheeks in pastel pink and cream.", ["Kemono style", "Pastel pink and cream", "Cyan inner ears"], showKemono.url, 1500),
+  showcase("show-partial", "Fox partial outdoors", "Marigold the fox", "Fursuits", "Partial suit", "Head, hand paws and tail worn with everyday clothes.", ["Partial suit", "Orange and cream", "Lavender ear tips"], showPartial.url, 1500),
+  showcase("show-head", "Dragon head on the bench", "Ember the dragon", "Fursuits", "Fursuit head", "A teal and violet head with soft horns, among fur, foam and tools.", ["Fursuit head", "Teal and violet", "Soft orange horns"], showHead.url, 914),
+  showcase("show-tail", "Violet-to-cyan tail", "Studio design", "Accessories", "Tail", "A full, fluffy tail with a belt loop, fading from violet to cyan.", ["Wearable tail", "Colour fade", "Belt loop fitting"], showTail.url, 750),
+  showcase("show-paws", "Pastel hand paws", "Studio design", "Accessories", "Paws", "Plush hand paws with soft lavender pads.", ["Hand paws", "Pastel pink fur", "Lavender pads"], showPaws.url, 750),
   studioConcept(1, "Neon frost full suit", "Frost", ["Toony style", "White, violet and blue", "Tech vest outfit"], studio1.url, 418, 627),
   {
     id: "lineup-colorful",

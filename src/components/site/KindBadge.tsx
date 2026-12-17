@@ -1,13 +1,14 @@
 import { Camera, Sparkles, PenTool, Lightbulb, BadgeCheck } from "lucide-react";
 import { kindInfo, type ImageKind } from "@/lib/portfolio";
 
-const icons = { photo: Camera, customer: BadgeCheck, illustration: PenTool, concept: Lightbulb, ai: Sparkles };
+const icons = { photo: Camera, customer: BadgeCheck, illustration: PenTool, concept: Lightbulb, ai: Sparkles, showcase: Sparkles };
 const tones: Record<ImageKind, string> = {
   photo: "bg-cyan text-accent-foreground",
   customer: "bg-cyan text-accent-foreground",
   illustration: "bg-lavender text-primary-foreground",
   concept: "bg-orange text-primary-foreground",
   ai: "bg-pink text-primary-foreground",
+  showcase: "bg-cyan text-accent-foreground",
 };
 
 export function KindBadge({ kind, className = "" }: { kind: ImageKind; className?: string }) {
@@ -23,14 +24,14 @@ export function KindBadge({ kind, className = "" }: { kind: ImageKind; className
 }
 
 export function KindLegend() {
-  const shown: ImageKind[] = ["concept", "ai"];
-  const coming: ImageKind[] = ["photo", "customer", "illustration"];
+  const shown: ImageKind[] = ["showcase", "concept", "ai"];
+  const coming: ImageKind[] = [];
   return (
     <div className="glass rounded-3xl p-6">
       <h3 className="text-xl font-semibold">How to read our picture labels</h3>
       <p className="mt-2 text-sm text-muted-foreground">
-        Every picture says what it is. AI-made pictures are never shown as photographs or as finished
-        physical work.
+        Pictures here show styles and design ideas. Your finished piece is built to your own
+        character.
       </p>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2">
         {shown.map((k) => (

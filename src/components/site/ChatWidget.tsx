@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { brand } from "@/lib/brand";
 import { answerQuestion, suggestedQuestions, type CompanionReply } from "@/lib/companion";
-import { saveInquiry } from "@/lib/inquiries";
+import { useServerFn } from "@tanstack/react-start";
+import { rememberSent } from "@/lib/inquiries";
+import { submitInquiry } from "@/lib/inquiries.functions";
 
 type Message = { from: "you" | "companion"; text: string; link?: CompanionReply["link"] };
 
@@ -22,6 +24,7 @@ export function ChatWidget() {
   const [handoff, setHandoff] = useState<string | null>(null);
   const [handoffError, setHandoffError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const submit = useServerFn(submitInquiry);
   const loaded = useRef(false);
 
   useEffect(() => {
@@ -64,28 +67,31 @@ export function ChatWidget() {
     }, 600);
   }
 
-  function submitHandoff(e: FormEvent<HTMLFormElement>) {
+  async function submitHandoff(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const result = saveInquiry({
+    const result = await submit({
+      data: {
       type: "handoff",
       name: String(data.get("name") ?? ""),
       email: String(data.get("email") ?? ""),
       consent: data.get("consent") === "on",
       fields: { Message: handoff ?? "" },
       files: [],
-    });
+      },
+    }).catch(() => ({ ok: false as const, error: "Your question could not be sent. Please try again." }));
     if (!result.ok) {
       setHandoffError(result.error);
       return;
     }
+    rememberSent(result.reference, "handoff");
     setHandoffError(null);
     setHandoff(null);
     setMessages((m) => [
       ...m,
       {
         from: "companion",
-        text: `Thank you. I saved your question as ${result.inquiry.id}. This is a demo, so it is stored on this device only and the studio has not been notified yet.`,
+        text: `Thank you. Your question reached the studio as ${result.reference}. A person will reply by email.`,
       },
     ]);
   }
@@ -107,7 +113,7 @@ export function ChatWidget() {
               <div className="min-w-0">
                 <h2 className="truncate font-display text-lg font-semibold">{brand.assistant}</h2>
                 <p className="text-xs text-orange">
-                  Demo: guided answers. Live AI is not connected yet.
+                  Guided answers. Questions it cannot answer go to a person.
                 </p>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-2 hover:bg-secondary">
@@ -157,7 +163,7 @@ export function ChatWidget() {
                   </label>
                   {handoffError && <p role="alert" className="text-xs text-destructive">{handoffError}</p>}
                   <div className="flex gap-2">
-                    <button type="submit" className="btn-rainbow px-4! py-2! text-sm">Save my question</button>
+                    <button type="submit" className="btn-rainbow px-4! py-2! text-sm">Send my question</button>
                     <button type="button" className="btn-glass px-4! py-2! text-sm" onClick={() => setHandoff(null)}>
                       No thanks
                     </button>

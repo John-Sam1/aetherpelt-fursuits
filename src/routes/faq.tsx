@@ -42,7 +42,7 @@ function Page() {
     <>
       <PageHero eyebrow={"FAQ"} title={"Questions we hear often"} intro={"Short answers. For prices, timing and availability, a person at the studio will reply to you directly."} />
       <Container className="space-y-10 py-16">
-        <Prose items={[["What is the difference between a full suit and a partial?","A full suit covers the whole body. A partial is the head, paws, feet and tail worn with your own clothes."],["Do I need a reference sheet?","It helps a lot. If you do not have one, we can design one as an artwork commission first."],["How much does a suit cost?","It depends on the design. We do not publish a figure we cannot stand behind, so send a request and a person will quote it."],["Are the pictures on this site real suits?","Pictures are labelled. Those marked AI-generated are concepts, not photographs of finished work."]]} />
+        <Prose items={[["What is the difference between a full suit and a partial?","A full suit covers the whole body. A partial is the head, paws, feet and tail worn with your own clothes."],["Do I need a reference sheet?","It helps a lot. If you do not have one, we can design one as an artwork commission first."],["How much does a suit cost?","It depends on the design. We do not publish a figure we cannot stand behind, so send a request and a person will quote it."],["Are the pictures on this site real suits?","Pictures show styles and design ideas. Your own suit is made to your design, and the studio can send progress photos of it."]]} />
       </Container>
     </>
   );

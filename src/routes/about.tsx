@@ -42,7 +42,7 @@ function Page() {
     <>
       <PageHero eyebrow={"About"} title={"A studio built around characters"} intro={"Aetherpelt Creative Studio designs custom fursuits, original furry artwork and accessories. Our mascot Pim, a prism fox, stands for what we care about: colour, craft and honesty about what we show."} />
       <Container className="space-y-10 py-16">
-        <Prose items={[["Craft first","Every piece is planned around the character it is for: shape, colour, comfort and expression."],["Honest pictures","We label every image. AI-made concepts are never shown as photographs or finished suits."],["Clear answers","We do not guess prices or dates. A person at the studio replies to each request."]]} />
+        <Prose items={[["Craft first","Every piece is planned around the character it is for: shape, colour, comfort and expression."],["Made to order","Pictures show styles and ideas. Your piece is built to your own character."],["Clear answers","We do not guess prices or dates. A person at the studio replies to each request."]]} />
       </Container>
     </>
   );

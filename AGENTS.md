@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Visitor forms write through `submitInquiry` (server function, service client); visitors have no table access. Why: inquiries hold personal data.
+- Owner access is the `admin` role in `user_roles`, granted at signup to emails in `owner_emails`; owner server functions use `requireSupabaseAuth`. Why: never trust the browser for who the owner is.

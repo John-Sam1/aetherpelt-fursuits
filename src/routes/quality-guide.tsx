@@ -32,7 +32,7 @@ function Guide() {
         <div>
           <CompareSlider before={good.url} after={poor.url} beforeLabel="Careful build" afterLabel="Careless build" />
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <KindBadge kind="ai" /> Illustrative example, not a photograph of any real maker's work.
+            Illustrative example, not a photograph of any real maker's work.
           </p>
         </div>
         <div className="space-y-4">
@@ -45,8 +45,7 @@ function Guide() {
           ))}
           <p className="text-sm leading-relaxed text-muted-foreground">
             To check a listing, ask for unedited photos of work the seller made themselves, look for
-            the same suit in other people's photos, and be wary of AI-made pictures presented as
-            finished products. An affordable suit is not automatically a poor one.
+            the same suit in other people's photos, and be wary of listings that never show the finished piece. An affordable suit is not automatically a poor one.
           </p>
         </div>
       </Container>

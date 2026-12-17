@@ -60,8 +60,7 @@ export function SiteFooter() {
         ))}
       </div>
       <p className="border-t border-border px-5 py-5 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {brand.full}. Pictures marked AI-generated are concepts, not
-        photographs of finished work.
+        © {new Date().getFullYear()} {brand.full}. Pictures show styles and design ideas; every piece is made to order.
       </p>
     </footer>
   );

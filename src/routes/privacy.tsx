@@ -42,7 +42,7 @@ function Page() {
     <>
       <PageHero eyebrow={"Privacy"} title={"Privacy policy"} intro={"Draft wording that the studio must review before the site goes live."} />
       <Container className="space-y-10 py-16">
-        <Prose items={[["What we collect","The details you type into our forms and the chat: name, email, country and your request."],["Why","Only to reply to your request."],["Right now","In this demo your details stay in your own browser and are not sent anywhere."]]} />
+        <Prose items={[["What we collect","The details you type into our forms and the chat: name, email, country and your request."],["Why","Only to reply to your request."],["Where it is kept","Your request is stored securely and only the studio owner can read it."]]} />
       </Container>
     </>
   );

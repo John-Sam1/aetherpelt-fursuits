@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessoriesRouteImport } from './routes/accessories'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ArtworkRouteImport } from './routes/artwork'
 import { Route as CareGuideRouteImport } from './routes/care-guide'
 import { Route as CommissionsRouteImport } from './routes/commissions'
@@ -37,6 +38,11 @@ const AboutRoute = AboutRouteImport.update({
 const AccessoriesRoute = AccessoriesRouteImport.update({
   id: '/accessories',
   path: '/accessories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArtworkRoute = ArtworkRouteImport.update({
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessories': typeof AccessoriesRoute
+  '/admin': typeof AdminRoute
   '/artwork': typeof ArtworkRoute
   '/care-guide': typeof CareGuideRoute
   '/commissions': typeof CommissionsRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessories': typeof AccessoriesRoute
+  '/admin': typeof AdminRoute
   '/artwork': typeof ArtworkRoute
   '/care-guide': typeof CareGuideRoute
   '/commissions': typeof CommissionsRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessories': typeof AccessoriesRoute
+  '/admin': typeof AdminRoute
   '/artwork': typeof ArtworkRoute
   '/care-guide': typeof CareGuideRoute
   '/commissions': typeof CommissionsRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessories'
+    | '/admin'
     | '/artwork'
     | '/care-guide'
     | '/commissions'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessories'
+    | '/admin'
     | '/artwork'
     | '/care-guide'
     | '/commissions'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/accessories'
+    | '/admin'
     | '/artwork'
     | '/care-guide'
     | '/commissions'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AccessoriesRoute: typeof AccessoriesRoute
+  AdminRoute: typeof AdminRoute
   ArtworkRoute: typeof ArtworkRoute
   CareGuideRoute: typeof CareGuideRoute
   CommissionsRoute: typeof CommissionsRoute
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/accessories'
       fullPath: '/accessories'
       preLoaderRoute: typeof AccessoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/artwork': {
@@ -319,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessoriesRoute: AccessoriesRoute,
+  AdminRoute: AdminRoute,
   ArtworkRoute: ArtworkRoute,
   CareGuideRoute: CareGuideRoute,
   CommissionsRoute: CommissionsRoute,

@@ -59,7 +59,7 @@ const topics: Topic[] = [
   },
   {
     words: ["portfolio", "example", "gallery", "see your work", "pictures", "photos"],
-    text: "You can filter the gallery by fursuits, artwork and accessories. Every picture is labelled so you can tell real photographs from concept art and AI-generated artwork.",
+    text: "You can filter the gallery by fursuits, artwork and accessories. Open any picture to see its details.",
     link: { to: "/universe", label: "Explore our universe" },
   },
   {

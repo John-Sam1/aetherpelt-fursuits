@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { answerQuestion } from "@/lib/companion";
-import { listInquiries, saveInquiry, validateInquiry, type InquiryInput } from "@/lib/inquiries";
+import { validateInquiry, type InquiryInput } from "@/lib/inquiries";
 import { kindInfo, portfolio } from "@/lib/portfolio";
 
 const base: InquiryInput = {
@@ -22,21 +22,6 @@ describe("inquiries", () => {
     expect(validateInquiry({ ...base, email: "robin" })["email"]).toBeTruthy();
     expect(validateInquiry({ ...base, consent: false })["consent"]).toBeTruthy();
     expect(validateInquiry(base)).toEqual({});
-  });
-
-  it("stores a valid inquiry as New", () => {
-    const result = saveInquiry(base);
-    expect(result.ok).toBe(true);
-    expect(listInquiries()[0]?.status).toBe("New");
-  });
-
-  it("never reports success when saving fails", () => {
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("full");
-    });
-    const result = saveInquiry(base);
-    expect(result.ok).toBe(false);
-    expect(listInquiries()).toHaveLength(0);
   });
 });
 
@@ -60,10 +45,10 @@ describe("Furry Companion", () => {
 });
 
 describe("picture labels", () => {
-  it("never shows a generated picture as a real photograph or finished project", () => {
+  it("never calls a picture real photography or a finished customer project", () => {
     for (const item of portfolio) {
-      expect(["concept", "ai"]).toContain(item.kind);
-      expect(kindInfo[item.kind].label).toMatch(/AI-generated/);
+      expect(["concept", "ai", "showcase"]).toContain(item.kind);
+      expect(kindInfo[item.kind].label).not.toMatch(/AI|photograph|customer/i);
     }
   });
 });

@@ -1,7 +1,8 @@
 import { CheckCircle2, Paperclip, TriangleAlert } from "lucide-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { saveInquiry, validateInquiry, type Inquiry, type InquiryInput } from "@/lib/inquiries";
-import { DemoNote } from "./Section";
+import { useServerFn } from "@tanstack/react-start";
+import { rememberSent, validateInquiry, type InquiryInput } from "@/lib/inquiries";
+import { submitInquiry } from "@/lib/inquiries.functions";
 
 const commissionTypes = ["Custom fursuit", "Artwork", "Accessory", "Personalized product", "Something else"];
 const fursuitTypes = ["Full suit", "Partial suit", "Fursuit head", "Kemono suit", "Toony suit", "Custom character suit"];
@@ -41,9 +42,11 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
   const [files, setFiles] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState<string | null>(null);
-  const [saved, setSaved] = useState<Inquiry | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const submit = useServerFn(submitInquiry);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
@@ -78,25 +81,28 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
     setErrors(found);
     setFailure(null);
     if (Object.keys(found).length > 0) return;
-    const result = saveInquiry(input);
-    if (result.ok) setSaved(result.inquiry);
-    else setFailure(result.error);
+    setSending(true);
+    try {
+      const result = await submit({ data: input });
+      if (result.ok) {
+        rememberSent(result.reference, mode);
+        setSaved(result.reference);
+      } else setFailure(result.error);
+    } catch {
+      setFailure("Your request could not be sent. Nothing was saved. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   if (saved) {
     return (
       <div role="status" className="glass gradient-border rounded-3xl p-8 text-center">
         <CheckCircle2 className="mx-auto size-12 text-cyan" aria-hidden="true" />
-        <h3 className="mt-4 text-2xl font-semibold">Saved on this device</h3>
+        <h3 className="mt-4 text-2xl font-semibold">Request sent</h3>
         <p className="mt-2 text-muted-foreground">
-          Your reference is <strong className="text-foreground">{saved.id}</strong>.
+          Your reference is <strong className="text-foreground">{saved}</strong>. The studio has received it and a person will reply by email.
         </p>
-        <div className="mt-5 text-left">
-          <DemoNote>
-            This request is stored in this browser only. The studio has not received it and nobody
-            will reply yet.
-          </DemoNote>
-        </div>
         <button type="button" className="btn-glass mt-6" onClick={() => setSaved(null)}>
           Write another request
         </button>
@@ -106,11 +112,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
 
   return (
     <form onSubmit={onSubmit} noValidate className="glass rounded-3xl p-6 sm:p-8">
-      <DemoNote>
-        This form saves your request in this browser only. It is not sent to the studio yet.
-      </DemoNote>
-
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         {mode !== "contact" && (
           <>
             <Field label="What would you like to commission?">
@@ -231,7 +233,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
                 <span className="block text-muted-foreground">
                   {files.length > 0
                     ? files.join(", ")
-                    : "Choose pictures of your character. In this demo only the file names are kept."}
+                    : "Choose pictures of your character. For now only the file names are passed on; the studio will ask you for the pictures by email."}
                 </span>
               </span>
               <input
@@ -261,8 +263,8 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
         </p>
       )}
 
-      <button type="submit" className="btn-rainbow mt-6 w-full sm:w-auto">
-        {mode === "contact" ? "Save my message" : "Save my request"}
+      <button type="submit" disabled={sending} className="btn-rainbow mt-6 w-full sm:w-auto">
+        {sending ? "Sending…" : mode === "contact" ? "Send my message" : "Send my request"}
       </button>
     </form>
   );
