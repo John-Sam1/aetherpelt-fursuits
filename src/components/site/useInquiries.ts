@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { listInquiries, subscribeInquiries, type Inquiry } from "@/lib/inquiries";
+import { listSent, subscribeSent, type SentRequest } from "@/lib/inquiries";
 
-/** Inquiries saved in this browser. Empty until the page has loaded in the browser. */
-export function useInquiries(): Inquiry[] {
-  const [items, setItems] = useState<Inquiry[]>([]);
+/** Requests sent from this browser. Empty until the page has loaded in the browser. */
+export function useSentRequests(): SentRequest[] {
+  const [items, setItems] = useState<SentRequest[]>([]);
   useEffect(() => {
-    const load = () => setItems(listInquiries());
+    const load = () => setItems(listSent());
     load();
-    return subscribeInquiries(load);
+    return subscribeSent(load);
   }, []);
   return items;
 }

@@ -1,6 +1,8 @@
+import { z } from "zod";
+
 /**
- * The one place inquiries are read and written. Today they live in this browser only;
- * moving to Lovable Cloud means changing this file, not the screens that use it.
+ * Shared inquiry rules. Inquiries are stored on Lovable Cloud through the server functions in
+ * inquiries.functions.ts; this browser only remembers the references of requests it sent.
  */
 export const inquiryTypes = ["fursuit", "commission", "contact", "handoff"] as const;
 export type InquiryType = (typeof inquiryTypes)[number];
@@ -26,14 +28,19 @@ export type InquiryInput = {
 
 export type Inquiry = InquiryInput & {
   id: string;
+  reference: string;
   createdAt: string;
   status: InquiryStatus;
 };
 
-export type SaveResult = { ok: true; inquiry: Inquiry } | { ok: false; error: string };
-
-const KEY = "aetherpelt.inquiries.v1";
-const EVENT = "aetherpelt:inquiries";
+export const inquirySchema = z.object({
+  type: z.enum(inquiryTypes),
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().max(200),
+  consent: z.boolean(),
+  fields: z.record(z.string().max(60), z.string().max(2000)),
+  files: z.array(z.string().max(200)).max(20),
+});
 
 export function validateInquiry(input: InquiryInput): Record<string, string> {
   const errors: Record<string, string> = {};
@@ -47,54 +54,36 @@ export function validateInquiry(input: InquiryInput): Record<string, string> {
   return errors;
 }
 
-export function listInquiries(): Inquiry[] {
+export type SubmitResult = { ok: true; reference: string } | { ok: false; error: string };
+
+/** References of requests sent from this browser, so the visitor can find them again. */
+export type SentRequest = { reference: string; type: InquiryType; createdAt: string };
+
+const KEY = "aetherpelt.sent.v1";
+const EVENT = "aetherpelt:sent";
+
+export function listSent(): SentRequest[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = window.localStorage.getItem(KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? (parsed as Inquiry[]) : [];
+    return Array.isArray(parsed) ? (parsed as SentRequest[]) : [];
   } catch {
     return [];
   }
 }
 
-function write(list: Inquiry[]) {
-  window.localStorage.setItem(KEY, JSON.stringify(list));
-  window.dispatchEvent(new Event(EVENT));
-}
-
-/** Saves an inquiry. Reports failure honestly: a caller must not show success unless ok is true. */
-export function saveInquiry(input: InquiryInput): SaveResult {
-  const errors = validateInquiry(input);
-  const first = Object.values(errors)[0];
-  if (first) return { ok: false, error: first };
+export function rememberSent(reference: string, type: InquiryType) {
   try {
-    const inquiry: Inquiry = {
-      ...input,
-      name: input.name.trim(),
-      email: input.email.trim(),
-      id: `AP-${Date.now().toString(36).toUpperCase()}`,
-      createdAt: new Date().toISOString(),
-      status: "New",
-    };
-    write([inquiry, ...listInquiries()]);
-    const stored = listInquiries().some((i) => i.id === inquiry.id);
-    if (!stored) return { ok: false, error: "Your request could not be saved. Nothing was sent." };
-    return { ok: true, inquiry };
+    const next = [{ reference, type, createdAt: new Date().toISOString() }, ...listSent()].slice(0, 30);
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+    window.dispatchEvent(new Event(EVENT));
   } catch {
-    return { ok: false, error: "Your request could not be saved. Nothing was sent." };
+    /* the list is a convenience only */
   }
 }
 
-export function updateInquiryStatus(id: string, status: InquiryStatus) {
-  write(listInquiries().map((i) => (i.id === id ? { ...i, status } : i)));
-}
-
-export function removeInquiry(id: string) {
-  write(listInquiries().filter((i) => i.id !== id));
-}
-
-export function subscribeInquiries(onChange: () => void) {
+export function subscribeSent(onChange: () => void) {
   window.addEventListener(EVENT, onChange);
   window.addEventListener("storage", onChange);
   return () => {
