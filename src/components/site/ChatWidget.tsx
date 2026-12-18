@@ -7,6 +7,7 @@ import { answerQuestion, suggestedQuestions, type CompanionReply } from "@/lib/c
 import { useServerFn } from "@tanstack/react-start";
 import { rememberSent } from "@/lib/inquiries";
 import { submitInquiry } from "@/lib/inquiries.functions";
+import { askCompanion } from "@/lib/companion.functions";
 
 type Message = { from: "you" | "companion"; text: string; link?: CompanionReply["link"] };
 
@@ -25,6 +26,7 @@ export function ChatWidget() {
   const [handoffError, setHandoffError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const submit = useServerFn(submitInquiry);
+  const askAi = useServerFn(askCompanion);
   const loaded = useRef(false);
 
   useEffect(() => {
@@ -48,14 +50,17 @@ export function ChatWidget() {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [messages, typing, handoff]);
 
-  function ask(text: string) {
+  async function ask(text: string) {
     const question = text.trim();
     if (!question || typing) return;
+    const history = messages.slice(-6).map((m) => ({ from: m.from, text: m.text.slice(0, 1200) }));
     setDraft("");
     setMessages((m) => [...m, { from: "you", text: question }]);
     setTyping(true);
-    window.setTimeout(() => {
-      const reply = answerQuestion(question);
+    {
+      const reply: CompanionReply = await askAi({ data: { question, history } }).catch(() =>
+        answerQuestion(question),
+      );
       setTyping(false);
       setMessages((m) => [
         ...m,
@@ -64,7 +69,7 @@ export function ChatWidget() {
           : { from: "companion", text: reply.text },
       ]);
       if (reply.handoff) setHandoff(question);
-    }, 600);
+    }
   }
 
   async function submitHandoff(e: FormEvent<HTMLFormElement>) {
@@ -113,7 +118,7 @@ export function ChatWidget() {
               <div className="min-w-0">
                 <h2 className="truncate font-display text-lg font-semibold">{brand.assistant}</h2>
                 <p className="text-xs text-orange">
-                  Guided answers. Questions it cannot answer go to a person.
+                  AI assistant. Prices and dates always come from a person.
                 </p>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-2 hover:bg-secondary">
@@ -150,7 +155,7 @@ export function ChatWidget() {
               {handoff && (
                 <form onSubmit={submitHandoff} noValidate className="space-y-2 rounded-2xl border border-border p-3">
                   <p className="flex items-center gap-2 text-sm font-semibold">
-                    <UserRound className="size-4 text-cyan" aria-hidden="true" /> Ask a person at the studio
+                    <UserRound className="size-4 text-cyan" aria-hidden="true" /> Ask a Person at the Studio
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Reply times are not set yet; the studio will add its hours here.
@@ -163,9 +168,9 @@ export function ChatWidget() {
                   </label>
                   {handoffError && <p role="alert" className="text-xs text-destructive">{handoffError}</p>}
                   <div className="flex gap-2">
-                    <button type="submit" className="btn-rainbow px-4! py-2! text-sm">Send my question</button>
+                    <button type="submit" className="btn-rainbow px-4! py-2! text-sm">Send My Question</button>
                     <button type="button" className="btn-glass px-4! py-2! text-sm" onClick={() => setHandoff(null)}>
-                      No thanks
+                      No Thanks
                     </button>
                   </div>
                 </form>
@@ -173,7 +178,7 @@ export function ChatWidget() {
               {messages.length < 3 && !handoff && (
                 <div className="flex flex-wrap gap-2 pt-1">
                   {suggestedQuestions.map((q) => (
-                    <button key={q} type="button" onClick={() => ask(q)} className="rounded-full border border-border px-3 py-1.5 text-left text-xs text-muted-foreground hover:text-foreground">
+                    <button key={q} type="button" onClick={() => void ask(q)} className="rounded-full border border-border px-3 py-1.5 text-left text-xs text-muted-foreground hover:text-foreground">
                       {q}
                     </button>
                   ))}
@@ -185,7 +190,7 @@ export function ChatWidget() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                ask(draft);
+                void ask(draft);
               }}
               className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-border p-3"
             >

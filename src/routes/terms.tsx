@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: pageMeta("Terms and conditions", "Draft wording that the studio must review before the site goes live. Payment, refund and delivery terms are not set yet.") }),
+  head: () => ({ meta: pageMeta("Terms and Conditions", "Draft wording that the studio must review before the site goes live. Payment, refund and delivery terms are not set yet.") }),
   component: Page,
 });
 
@@ -40,9 +40,9 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Terms"} title={"Terms and conditions"} intro={"Draft wording that the studio must review before the site goes live. Payment, refund and delivery terms are not set yet."} />
+      <PageHero eyebrow={"Terms"} title={"Terms and Conditions"} intro={"Draft wording that the studio must review before the site goes live. Payment, refund and delivery terms are not set yet."} />
       <Container className="space-y-10 py-16">
-        <Prose items={[["Requests","Sending a request does not create an order. An order begins only when you and the studio agree a design and quote in writing."],["Pictures","Pictures show styles and design ideas. Your finished piece is made to your own design and will differ."],["Your character","You keep the rights to your own character designs."]]} />
+        <Prose items={[["Requests","Sending a request does not create an order. An order begins only when you and the studio agree a design and quote in writing."],["Pictures","Pictures show styles and design ideas. Your finished piece is made to your own design and will differ."],["Your Character","You keep the rights to your own character designs."]]} />
       </Container>
     </>
   );

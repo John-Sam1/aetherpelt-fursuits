@@ -27,3 +27,25 @@ export async function insertInquiry(input: InquiryInput): Promise<SubmitResult> 
   }
   return { ok: true, reference: data.reference };
 }
+
+const BUCKET = "inquiry-files";
+
+/** Creates one-time upload slots in private storage; visitors can never read the files back. */
+export async function signUploads(
+  files: { name: string }[],
+): Promise<{ ok: true; slots: { path: string; token: string }[] } | { ok: false }> {
+  const folder = crypto.randomUUID();
+  const slots: { path: string; token: string }[] = [];
+  for (const [i, file] of files.entries()) {
+    const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-80) || "picture";
+    const { data, error } = await supabaseAdmin.storage
+      .from(BUCKET)
+      .createSignedUploadUrl(`${folder}/${i + 1}-${safe}`);
+    if (error || !data) {
+      console.error("upload slot failed", error);
+      return { ok: false };
+    }
+    slots.push({ path: data.path, token: data.token });
+  }
+  return { ok: true, slots };
+}

@@ -6,7 +6,7 @@ export function MyRequests() {
   if (items.length === 0) return null;
   return (
     <div className="glass rounded-3xl p-6">
-      <h3 className="text-xl font-semibold">Requests you sent from this device</h3>
+      <h3 className="text-xl font-semibold">Requests You Sent from This Device</h3>
       <p className="mt-1 text-sm text-muted-foreground">Quote the reference when you write to the studio.</p>
       <ul className="mt-4 divide-y divide-border">
         {items.map((i) => (

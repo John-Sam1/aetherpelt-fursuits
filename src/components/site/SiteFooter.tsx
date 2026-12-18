@@ -6,30 +6,29 @@ const groups = [
   {
     title: "Create",
     links: [
-      { to: "/fursuits", label: "Fursuit collection" },
-      { to: "/artwork", label: "Artwork gallery" },
-      { to: "/accessories", label: "Accessories shop" },
-      { to: "/commissions", label: "Custom commissions" },
-      { to: "/order", label: "Order your fursuit" },
+      { to: "/fursuits", label: "Fursuit Collection" },
+      { to: "/artwork", label: "Artwork Gallery" },
+      { to: "/accessories", label: "Accessories Shop" },
+      { to: "/commissions", label: "Custom Commissions" },
+      { to: "/order", label: "Order Your Fursuit" },
     ],
   },
   {
     title: "Learn",
     links: [
-      { to: "/universe", label: "Explore our universe" },
-      { to: "/quality-guide", label: "Real vs. fake quality guide" },
-      { to: "/care-guide", label: "Fursuit care guide" },
-      { to: "/faq", label: "Frequently asked questions" },
+      { to: "/universe", label: "Explore Our Universe" },
+      { to: "/quality-guide", label: "Real vs. Fake Quality Guide" },
+      { to: "/care-guide", label: "Fursuit Care Guide" },
+      { to: "/faq", label: "Frequently Asked Questions" },
     ],
   },
   {
     title: "Studio",
     links: [
-      { to: "/about", label: "About our brand" },
-      { to: "/contact", label: "Contact & support" },
-      { to: "/privacy", label: "Privacy policy" },
-      { to: "/terms", label: "Terms & conditions" },
-      { to: "/admin", label: "Owner dashboard" },
+      { to: "/about", label: "About Our Brand" },
+      { to: "/contact", label: "Contact & Support" },
+      { to: "/privacy", label: "Privacy Policy" },
+      { to: "/terms", label: "Terms & Conditions" },
     ],
   },
 ] as const;

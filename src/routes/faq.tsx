@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/faq")({
-  head: () => ({ meta: pageMeta("Frequently asked questions", "Short answers. For prices, timing and availability, a person at the studio will reply to you directly.") }),
+  head: () => ({ meta: pageMeta("Frequently Asked Questions", "Short answers. For prices, timing and availability, a person at the studio will reply to you directly.") }),
   component: Page,
 });
 
@@ -40,7 +40,7 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"FAQ"} title={"Questions we hear often"} intro={"Short answers. For prices, timing and availability, a person at the studio will reply to you directly."} />
+      <PageHero eyebrow={"FAQ"} title={"Questions We Hear Often"} intro={"Short answers. For prices, timing and availability, a person at the studio will reply to you directly."} />
       <Container className="space-y-10 py-16">
         <Prose items={[["What is the difference between a full suit and a partial?","A full suit covers the whole body. A partial is the head, paws, feet and tail worn with your own clothes."],["Do I need a reference sheet?","It helps a lot. If you do not have one, we can design one as an artwork commission first."],["How much does a suit cost?","It depends on the design. We do not publish a figure we cannot stand behind, so send a request and a person will quote it."],["Are the pictures on this site real suits?","Pictures show styles and design ideas. Your own suit is made to your design, and the studio can send progress photos of it."]]} />
       </Container>

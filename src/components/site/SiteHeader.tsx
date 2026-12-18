@@ -10,12 +10,12 @@ const nav = [
   { to: "/artwork", label: "Artwork" },
   { to: "/accessories", label: "Accessories" },
   { to: "/commissions", label: "Commissions" },
-  { to: "/quality-guide", label: "Quality guide" },
+  { to: "/quality-guide", label: "Quality Guide" },
   { to: "/about", label: "About" },
 ] as const;
 
 const more = [
-  { to: "/care-guide", label: "Care guide" },
+  { to: "/care-guide", label: "Care Guide" },
   { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -55,7 +55,7 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Link to="/order" className="btn-rainbow hidden px-5! py-2.5! text-sm sm:inline-flex">
-            Order your fursuit
+            Order Your Fursuit
           </Link>
           <button
             type="button"
@@ -95,7 +95,7 @@ export function SiteHeader() {
               ))}
               <li className="sm:col-span-2">
                 <Link to="/order" onClick={() => setOpen(false)} className="btn-rainbow mt-2 w-full">
-                  Order your fursuit
+                  Order Your Fursuit
                 </Link>
               </li>
             </ul>

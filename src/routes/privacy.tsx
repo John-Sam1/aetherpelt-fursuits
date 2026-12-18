@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: pageMeta("Privacy policy", "Draft wording that the studio must review before the site goes live.") }),
+  head: () => ({ meta: pageMeta("Privacy Policy", "Draft wording that the studio must review before the site goes live.") }),
   component: Page,
 });
 
@@ -40,9 +40,9 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Privacy"} title={"Privacy policy"} intro={"Draft wording that the studio must review before the site goes live."} />
+      <PageHero eyebrow={"Privacy"} title={"Privacy Policy"} intro={"Draft wording that the studio must review before the site goes live."} />
       <Container className="space-y-10 py-16">
-        <Prose items={[["What we collect","The details you type into our forms and the chat: name, email, country and your request."],["Why","Only to reply to your request."],["Where it is kept","Your request is stored securely and only the studio owner can read it."]]} />
+        <Prose items={[["What We Collect","The details you type into our forms and the chat: name, email, country, your request and any reference pictures you add."],["Why","Only to reply to your request."],["Where It Is Kept","Your request is stored securely and only the studio can read it."]]} />
       </Container>
     </>
   );

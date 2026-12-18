@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: pageMeta("Contact and support", "Send a message, or open the Furry Companion in the corner of any page. The studio's email address and reply hours will be added here.") }),
+  head: () => ({ meta: pageMeta("Contact and Support", "Send a message, or open the Furry Companion in the corner of any page. The studio's email address and reply hours will be added here.") }),
   component: Page,
 });
 
@@ -40,7 +40,7 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Contact"} title={"Talk to the studio"} intro={"Send a message, or open the Furry Companion in the corner of any page. The studio's email address and reply hours will be added here."} />
+      <PageHero eyebrow={"Contact"} title={"Talk to the Studio"} intro={"Send a message, or open the Furry Companion in the corner of any page. The studio's email address and reply hours will be added here."} />
       <Container className="space-y-10 py-16">
         <InquiryForm mode="contact" />
       </Container>

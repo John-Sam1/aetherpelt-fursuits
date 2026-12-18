@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/care-guide")({
-  head: () => ({ meta: pageMeta("Fursuit care guide", "General care advice. Always follow the notes that come with your own suit.") }),
+  head: () => ({ meta: pageMeta("Fursuit Care Guide", "General care advice. Always follow the notes that come with your own suit.") }),
   component: Page,
 });
 
@@ -40,9 +40,9 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Care guide"} title={"Keep your suit looking new"} intro={"General care advice. Always follow the notes that come with your own suit."} />
+      <PageHero eyebrow={"Care Guide"} title={"Keep Your Suit Looking New"} intro={"General care advice. Always follow the notes that come with your own suit."} />
       <Container className="space-y-10 py-16">
-        <Prose items={[["After every wear","Turn the suit inside out where you can and dry it fully with moving air before storing it."],["Brushing","Brush gently in the direction of the fur with a soft pet brush, starting at the tips."],["Cleaning","Spot-clean first. Ask the maker before machine washing, and never use heat on synthetic fur."],["Storage","Keep it cool, dry and out of sunlight, with the head supported so it holds its shape."]]} />
+        <Prose items={[["After Every Wear","Turn the suit inside out where you can and dry it fully with moving air before storing it."],["Brushing","Brush gently in the direction of the fur with a soft pet brush, starting at the tips."],["Cleaning","Spot-clean first. Ask the maker before machine washing, and never use heat on synthetic fur."],["Storage","Keep it cool, dry and out of sunlight, with the head supported so it holds its shape."]]} />
       </Container>
     </>
   );

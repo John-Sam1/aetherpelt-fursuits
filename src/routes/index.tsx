@@ -10,13 +10,13 @@ import { brand, pageMeta } from "@/lib/brand";
 import { lineupImage, portfolio } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: pageMeta("Custom fursuits and furry art", brand.description) }),
+  head: () => ({ meta: pageMeta("Custom Fursuits and Furry Art", brand.description) }),
   component: Index,
 });
 
 const services = [
-  { to: "/fursuits", title: "Custom fursuits", text: "Full suits, partials, heads, kemono and toony styles." },
-  { to: "/artwork", title: "Furry artwork", text: "Illustrations, paintings, reference sheets and portraits." },
+  { to: "/fursuits", title: "Custom Fursuits", text: "Full suits, partials, heads, kemono and toony styles." },
+  { to: "/artwork", title: "Furry Artwork", text: "Illustrations, paintings, reference sheets and portraits." },
   { to: "/accessories", title: "Accessories", text: "Tails, paws, ears and wearable pieces, made to order." },
   { to: "/commissions", title: "Commissions", text: "Tell us about your character and what you would like made." },
 ] as const;
@@ -30,16 +30,16 @@ function Index() {
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <Eyebrow>Fursuits · Artwork · Accessories</Eyebrow>
             <h1 className="mt-6 text-5xl font-semibold leading-[1.02] sm:text-6xl md:text-7xl">
-              Where imagination gets <em className="text-rainbow">furry.</em>
+              Where Imagination Gets <em className="text-rainbow">Furry.</em>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Bringing characters, creativity, and imagination to life through custom fursuits,
               original artwork, and unforgettable creations.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/universe" className="btn-rainbow">Explore our universe</Link>
-              <Link to="/order" className="btn-glass">Create your custom fursuit</Link>
-              <Link to="/commissions" className="btn-glass">Commission artwork</Link>
+              <Link to="/universe" className="btn-rainbow">Explore Our Universe</Link>
+              <Link to="/order" className="btn-glass">Create Your Custom Fursuit</Link>
+              <Link to="/commissions" className="btn-glass">Commission Artwork</Link>
             </div>
           </motion.div>
           <motion.div
@@ -61,7 +61,7 @@ function Index() {
       </section>
 
       <Container className="py-20">
-        <SectionHeading eyebrow="Our services" title="Four ways to bring a character to life" />
+        <SectionHeading eyebrow="Our Services" title="Four Ways to Bring a Character to Life" />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
             <Reveal key={s.to} delay={i * 0.08}>
@@ -82,12 +82,12 @@ function Index() {
       </Container>
 
       <Container className="py-20">
-        <SectionHeading eyebrow="Portfolio" title="A first look at the universe" intro="Fursuits, artwork and accessories from the studio." />
+        <SectionHeading eyebrow="Portfolio" title="A First Look at the Universe" intro="Fursuits, artwork and accessories from the studio." />
         <div className="mt-10">
           <Gallery items={portfolio.slice(0, 6)} />
         </div>
         <div className="mt-8 text-center">
-          <Link to="/universe" className="btn-rainbow">See the full gallery</Link>
+          <Link to="/universe" className="btn-rainbow">See the Full Gallery</Link>
         </div>
       </Container>
     </>

@@ -1,8 +1,9 @@
 import { CheckCircle2, Paperclip, TriangleAlert } from "lucide-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { rememberSent, validateInquiry, type InquiryInput } from "@/lib/inquiries";
-import { submitInquiry } from "@/lib/inquiries.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { checkFiles, rememberSent, validateInquiry, type InquiryInput } from "@/lib/inquiries";
+import { prepareUploads, submitInquiry } from "@/lib/inquiries.functions";
 
 const commissionTypes = ["Custom fursuit", "Artwork", "Accessory", "Personalized product", "Something else"];
 const fursuitTypes = ["Full suit", "Partial suit", "Fursuit head", "Kemono suit", "Toony suit", "Custom character suit"];
@@ -39,12 +40,13 @@ function Field({
 export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contact" }) {
   const [type, setType] = useState(mode === "fursuit" ? "Custom fursuit" : "Artwork");
   const [accessories, setAccessories] = useState<string[]>([]);
-  const [files, setFiles] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const submit = useServerFn(submitInquiry);
+  const prepare = useServerFn(prepareUploads);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -75,18 +77,36 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
       email: get("email"),
       consent: data.get("consent") === "on",
       fields,
-      files,
+      files: [],
     };
     const found = validateInquiry(input);
+    const fileProblem = checkFiles(files);
+    if (fileProblem) found["files"] = fileProblem;
     setErrors(found);
     setFailure(null);
     if (Object.keys(found).length > 0) return;
     setSending(true);
     try {
+      if (files.length > 0) {
+        const slots = await prepare({
+          data: { files: files.map((f) => ({ name: f.name, type: f.type, size: f.size })) },
+        });
+        if (!slots.ok) throw new Error("upload slots");
+        for (const [i, slot] of slots.slots.entries()) {
+          const file = files[i];
+          if (!file) continue;
+          const { error } = await supabase.storage
+            .from("inquiry-files")
+            .uploadToSignedUrl(slot.path, slot.token, file);
+          if (error) throw error;
+          input.files.push(slot.path);
+        }
+      }
       const result = await submit({ data: input });
       if (result.ok) {
         rememberSent(result.reference, mode);
         setSaved(result.reference);
+        setFiles([]);
       } else setFailure(result.error);
     } catch {
       setFailure("Your request could not be sent. Nothing was saved. Please try again.");
@@ -99,12 +119,12 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
     return (
       <div role="status" className="glass gradient-border rounded-3xl p-8 text-center">
         <CheckCircle2 className="mx-auto size-12 text-cyan" aria-hidden="true" />
-        <h3 className="mt-4 text-2xl font-semibold">Request sent</h3>
+        <h3 className="mt-4 text-2xl font-semibold">Request Sent</h3>
         <p className="mt-2 text-muted-foreground">
           Your reference is <strong className="text-foreground">{saved}</strong>. The studio has received it and a person will reply by email.
         </p>
         <button type="button" className="btn-glass mt-6" onClick={() => setSaved(null)}>
-          Write another request
+          Write Another Request
         </button>
       </div>
     );
@@ -115,7 +135,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
       <div className="grid gap-5 sm:grid-cols-2">
         {mode !== "contact" && (
           <>
-            <Field label="What would you like to commission?">
+            <Field label="What Would You Like to Commission?">
               {(p) => (
                 <select {...p} className="field" value={type} onChange={(e) => setType(e.target.value)}>
                   {commissionTypes.map((o) => (
@@ -125,7 +145,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
               )}
             </Field>
             {type === "Custom fursuit" && (
-              <Field label="Fursuit type">
+              <Field label="Fursuit Type">
                 {(p) => (
                   <select {...p} name="fursuitType" className="field">
                     {fursuitTypes.map((o) => (
@@ -136,7 +156,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
               </Field>
             )}
             {type === "Artwork" && (
-              <Field label="Artwork category">
+              <Field label="Artwork Category">
                 {(p) => (
                   <select {...p} name="artworkType" className="field">
                     {artworkTypes.map((o) => (
@@ -147,7 +167,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
               </Field>
             )}
             <fieldset className="sm:col-span-2">
-              <legend className="mb-2 text-sm font-medium">Accessories to include (optional)</legend>
+              <legend className="mb-2 text-sm font-medium">Accessories to Include (optional)</legend>
               <div className="flex flex-wrap gap-2">
                 {accessoryTypes.map((a) => {
                   const on = accessories.includes(a);
@@ -172,13 +192,13 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
                 })}
               </div>
             </fieldset>
-            <Field label="Character name">
+            <Field label="Character Name">
               {(p) => <input {...p} name="character" className="field" placeholder="e.g. Nova" maxLength={80} />}
             </Field>
-            <Field label="Character species">
+            <Field label="Character Species">
               {(p) => <input {...p} name="species" className="field" placeholder="e.g. arctic fox, dragon, hybrid" maxLength={80} />}
             </Field>
-            <Field label="Preferred style">
+            <Field label="Preferred Style">
               {(p) => (
                 <select {...p} name="style" className="field">
                   {styles.map((o) => (
@@ -187,7 +207,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
                 </select>
               )}
             </Field>
-            <Field label="Budget range" hint="Helps us advise you. These are not prices.">
+            <Field label="Budget Range" hint="Helps us advise you. These are not prices.">
               {(p) => (
                 <select {...p} name="budget" className="field" defaultValue="Not sure yet">
                   {budgets.map((o) => (
@@ -204,7 +224,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
           </>
         )}
 
-        <Field label="Your name" error={errors["name"]}>
+        <Field label="Your Name" error={errors["name"]}>
           {(p) => <input {...p} name="name" className="field" autoComplete="name" maxLength={100} />}
         </Field>
         <Field label="Email" error={errors["email"]}>
@@ -219,7 +239,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
           </Field>
         )}
         <div className="sm:col-span-2">
-          <Field label={mode === "contact" ? "Your message" : "Special requirements"} error={errors["message"]}>
+          <Field label={mode === "contact" ? "Your Message" : "Special Requirements"} error={errors["message"]}>
             {(p) => <textarea {...p} name="message" rows={5} className="field" maxLength={2000} />}
           </Field>
         </div>
@@ -229,19 +249,20 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
             <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-dashed border-input p-4 text-sm has-focus-visible:outline-2 has-focus-visible:outline-ring">
               <Paperclip className="size-5 shrink-0 text-cyan" aria-hidden="true" />
               <span className="min-w-0">
-                <span className="font-medium">Reference images</span>
+                <span className="font-medium">Reference Images</span>
                 <span className="block text-muted-foreground">
                   {files.length > 0
-                    ? files.join(", ")
-                    : "Choose pictures of your character. For now only the file names are passed on; the studio will ask you for the pictures by email."}
+                    ? files.map((f) => f.name).join(", ")
+                    : "Add up to 5 pictures of your character, 10 MB each. Only the studio can see them."}
                 </span>
+                {errors["files"] && <span className="block text-destructive">{errors["files"]}</span>}
               </span>
               <input
                 type="file"
                 accept="image/*"
                 multiple
                 className="sr-only"
-                onChange={(e) => setFiles(Array.from(e.target.files ?? []).map((f) => f.name))}
+                onChange={(e) => setFiles(Array.from(e.target.files ?? []))}
               />
             </label>
           </div>
@@ -264,7 +285,7 @@ export function InquiryForm({ mode }: { mode: "fursuit" | "commission" | "contac
       )}
 
       <button type="submit" disabled={sending} className="btn-rainbow mt-6 w-full sm:w-auto">
-        {sending ? "Sending…" : mode === "contact" ? "Send my message" : "Send my request"}
+        {sending ? "Sending…" : mode === "contact" ? "Send My Message" : "Send My Request"}
       </button>
     </form>
   );

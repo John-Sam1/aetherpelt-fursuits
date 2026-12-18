@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/commissions")({
-  head: () => ({ meta: pageMeta("Custom commissions", "Choose a category, describe your character and add reference pictures.") }),
+  head: () => ({ meta: pageMeta("Custom Commissions", "Choose a category, describe your character and add reference pictures.") }),
   component: Page,
 });
 
@@ -40,7 +40,7 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Commissions"} title={"Start a commission request"} intro={"Choose a category, describe your character and add reference pictures."} />
+      <PageHero eyebrow={"Commissions"} title={"Start a Commission Request"} intro={"Choose a category, describe your character and add reference pictures."} />
       <Container className="space-y-10 py-16">
         <InquiryForm mode="commission" /><MyRequests />
       </Container>

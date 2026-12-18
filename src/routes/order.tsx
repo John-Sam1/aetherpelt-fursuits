@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/order")({
-  head: () => ({ meta: pageMeta("Order your fursuit", "Tell us the suit type, your character, style, colours and a budget range you are comfortable with.") }),
+  head: () => ({ meta: pageMeta("Order Your Fursuit", "Tell us the suit type, your character, style, colours and a budget range you are comfortable with.") }),
   component: Page,
 });
 
@@ -40,7 +40,7 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Order"} title={"Order your custom fursuit"} intro={"Tell us the suit type, your character, style, colours and a budget range you are comfortable with."} />
+      <PageHero eyebrow={"Order"} title={"Order Your Custom Fursuit"} intro={"Tell us the suit type, your character, style, colours and a budget range you are comfortable with."} />
       <Container className="space-y-10 py-16">
         <InquiryForm mode="fursuit" /><MyRequests />
       </Container>

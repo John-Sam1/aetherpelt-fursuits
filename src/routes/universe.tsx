@@ -9,7 +9,7 @@ import { categories, portfolio } from "@/lib/portfolio";
 const intro = "Fursuit concepts, artwork and accessories in one gallery. Filter by category and open any picture for details.";
 
 export const Route = createFileRoute("/universe")({
-  head: () => ({ meta: pageMeta("Explore our universe", intro) }),
+  head: () => ({ meta: pageMeta("Explore Our Universe", intro) }),
   component: Universe,
 });
 
@@ -17,7 +17,7 @@ function Universe() {
   const [active, setActive] = useState("All");
   return (
     <>
-      <PageHero eyebrow="Portfolio" title="Explore our universe" intro={intro} />
+      <PageHero eyebrow="Portfolio" title="Explore Our Universe" intro={intro} />
       <Container className="space-y-12 py-16">
         <Gallery items={portfolio} filters={categories} active={active} onFilter={setActive} />
         <KindLegend />

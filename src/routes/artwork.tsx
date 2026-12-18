@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/artwork")({
-  head: () => ({ meta: pageMeta("Artwork gallery", "Character illustrations, digital paintings, character sheets, reference sheets, concept artwork and custom portraits.") }),
+  head: () => ({ meta: pageMeta("Artwork Gallery", "Character illustrations, digital paintings, character sheets, reference sheets, concept artwork and custom portraits.") }),
   component: Page,
 });
 
@@ -40,9 +40,9 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Furry artwork"} title={"Art that tells your character's story"} intro={"Character illustrations, digital paintings, character sheets, reference sheets, concept artwork and custom portraits."} />
+      <PageHero eyebrow={"Furry Artwork"} title={"Art That Tells Your Character's Story"} intro={"Character illustrations, digital paintings, character sheets, reference sheets, concept artwork and custom portraits."} />
       <Container className="space-y-10 py-16">
-        <Gallery items={itemsIn("Artwork")} /><Cta to="/commissions" label="Commission artwork" />
+        <Gallery items={itemsIn("Artwork")} /><Cta to="/commissions" label="Commission Artwork" />
       </Container>
     </>
   );

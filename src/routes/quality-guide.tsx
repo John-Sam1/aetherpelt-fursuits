@@ -9,14 +9,14 @@ import { pageMeta } from "@/lib/brand";
 const intro = "What to look for in a well-made fursuit, and how to spot a misleading listing. Price alone does not decide quality.";
 
 export const Route = createFileRoute("/quality-guide")({
-  head: () => ({ meta: pageMeta("Real vs. fake quality guide", intro) }),
+  head: () => ({ meta: pageMeta("Real vs. Fake Quality Guide", intro) }),
   component: Guide,
 });
 
 const points: [string, string, string][] = [
-  ["Fur material", "Dense, soft, evenly trimmed pile", "Thin, shiny or patchy pile with backing showing"],
+  ["Fur Material", "Dense, soft, evenly trimmed pile", "Thin, shiny or patchy pile with backing showing"],
   ["Stitching", "Tight, hidden seams", "Loose threads and visible, uneven seams"],
-  ["Head construction", "Symmetrical shape that holds its form", "Lumpy or lopsided shape"],
+  ["Head Construction", "Symmetrical shape that holds its form", "Lumpy or lopsided shape"],
   ["Eyes", "Clear, well-set eyes with good vision", "Flat, misaligned or cloudy eyes"],
   ["Ventilation", "Planned airflow through mouth and mesh", "No airflow, heat builds quickly"],
   ["Comfort", "Lined and fitted to the wearer", "Scratchy, unlined, poor fit"],
@@ -27,10 +27,10 @@ const points: [string, string, string][] = [
 function Guide() {
   return (
     <>
-      <PageHero eyebrow="Quality guide" title="Know the difference. Choose quality." intro={intro} />
+      <PageHero eyebrow="Quality Guide" title="Know the Difference. Choose Quality." intro={intro} />
       <Container className="grid gap-10 py-16 lg:grid-cols-2">
         <div>
-          <CompareSlider before={good.url} after={poor.url} beforeLabel="Careful build" afterLabel="Careless build" />
+          <CompareSlider before={good.url} after={poor.url} beforeLabel="Careful Build" afterLabel="Careless Build" />
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
             Illustrative example, not a photograph of any real maker's work.
           </p>

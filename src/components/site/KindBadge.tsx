@@ -28,7 +28,7 @@ export function KindLegend() {
   const coming: ImageKind[] = [];
   return (
     <div className="glass rounded-3xl p-6">
-      <h3 className="text-xl font-semibold">How to read our picture labels</h3>
+      <h3 className="text-xl font-semibold">How to Read Our Picture Labels</h3>
       <p className="mt-2 text-sm text-muted-foreground">
         Pictures here show styles and design ideas. Your finished piece is built to your own
         character.

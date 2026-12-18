@@ -11,10 +11,10 @@ export const inquiryStatuses = ["New", "In review", "Replied", "Closed"] as cons
 export type InquiryStatus = (typeof inquiryStatuses)[number];
 
 export const typeLabel: Record<InquiryType, string> = {
-  fursuit: "Fursuit order",
-  commission: "Commission request",
-  contact: "Contact message",
-  handoff: "Needs a human",
+  fursuit: "Fursuit Order",
+  commission: "Commission Request",
+  contact: "Contact Message",
+  handoff: "Needs a Human",
 };
 
 export type InquiryInput = {
@@ -41,6 +41,30 @@ export const inquirySchema = z.object({
   fields: z.record(z.string().max(60), z.string().max(2000)),
   files: z.array(z.string().max(200)).max(20),
 });
+
+export const MAX_FILES = 5;
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
+
+export const uploadRequestSchema = z.object({
+  files: z
+    .array(
+      z.object({
+        name: z.string().min(1).max(200),
+        type: z.string().regex(/^image\//),
+        size: z.number().int().positive().max(MAX_FILE_BYTES),
+      }),
+    )
+    .min(1)
+    .max(MAX_FILES),
+});
+
+/** Returns a message when the chosen reference pictures cannot be accepted, otherwise null. */
+export function checkFiles(files: { type: string; size: number }[]): string | null {
+  if (files.length > MAX_FILES) return `Please choose up to ${MAX_FILES} pictures.`;
+  if (files.some((f) => !f.type.startsWith("image/"))) return "Only picture files can be added.";
+  if (files.some((f) => f.size > MAX_FILE_BYTES)) return "Each picture must be 10 MB or smaller.";
+  return null;
+}
 
 export function validateInquiry(input: InquiryInput): Record<string, string> {
   const errors: Record<string, string> = {};

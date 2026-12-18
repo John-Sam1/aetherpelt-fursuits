@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/accessories")({
-  head: () => ({ meta: pageMeta("Accessories shop", "Tails, paws, ears, head accessories, wearable merchandise and custom accessories. Each piece is made to order, so prices are quoted by a person at the studio rather than listed here.") }),
+  head: () => ({ meta: pageMeta("Accessories Shop", "Tails, paws, ears, head accessories, wearable merchandise and custom accessories. Each piece is made to order, so prices are quoted by a person at the studio rather than listed here.") }),
   component: Page,
 });
 
@@ -40,9 +40,9 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Accessories"} title={"Small pieces, big personality"} intro={"Tails, paws, ears, head accessories, wearable merchandise and custom accessories. Each piece is made to order, so prices are quoted by a person at the studio rather than listed here."} />
+      <PageHero eyebrow={"Accessories"} title={"Small Pieces, Big Personality"} intro={"Tails, paws, ears, head accessories, wearable merchandise and custom accessories. Each piece is made to order, so prices are quoted by a person at the studio rather than listed here."} />
       <Container className="space-y-10 py-16">
-        <Gallery items={itemsIn("Accessories")} /><Cta to="/commissions" label="Request an accessory quote" />
+        <Gallery items={itemsIn("Accessories")} /><Cta to="/commissions" label="Request an Accessory Quote" />
       </Container>
     </>
   );

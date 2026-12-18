@@ -8,7 +8,7 @@ import { pageMeta, type AppPath } from "@/lib/brand";
 import { itemsIn } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/fursuits")({
-  head: () => ({ meta: pageMeta("Fursuit collection", "Full suits, partial suits, fursuit heads, kemono suits, toony suits and custom character suits. The pictures below are design concepts, not photographs of finished suits.") }),
+  head: () => ({ meta: pageMeta("Fursuit Collection", "Full suits, partial suits, fursuit heads, kemono suits, toony suits and custom character suits. The pictures below are design concepts, not photographs of finished suits.") }),
   component: Page,
 });
 
@@ -40,9 +40,9 @@ void [Gallery, InquiryForm, MyRequests, Prose, Cta, itemsIn];
 function Page() {
   return (
     <>
-      <PageHero eyebrow={"Custom fursuits"} title={"Suits designed around your character"} intro={"Full suits, partial suits, fursuit heads, kemono suits, toony suits and custom character suits. The pictures below are design concepts, not photographs of finished suits."} />
+      <PageHero eyebrow={"Custom Fursuits"} title={"Suits Designed Around Your Character"} intro={"Full suits, partial suits, fursuit heads, kemono suits, toony suits and custom character suits. The pictures below are design concepts, not photographs of finished suits."} />
       <Container className="space-y-10 py-16">
-        <Gallery items={itemsIn("Fursuits")} /><Cta to="/order" label="Order your fursuit" />
+        <Gallery items={itemsIn("Fursuits")} /><Cta to="/order" label="Order Your Fursuit" />
       </Container>
     </>
   );

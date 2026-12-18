@@ -1,7 +1,7 @@
 export const brand = {
   name: "Aetherpelt",
   full: "Aetherpelt Creative Studio",
-  tagline: "Where imagination gets furry.",
+  tagline: "Where Imagination Gets Furry.",
   description:
     "Custom fursuits, original furry artwork, accessories and character commissions from a colourful creative studio.",
   mascot: "Pim",
@@ -22,8 +22,7 @@ export type AppPath =
   | "/faq"
   | "/contact"
   | "/privacy"
-  | "/terms"
-  | "/admin";
+  | "/terms";
 
 export function pageMeta(title: string, description: string) {
   const full = `${title} | ${brand.name}`;
